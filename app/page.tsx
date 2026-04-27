@@ -1,65 +1,247 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+import {
+  useEffect,
+  useState,
+} from "react";
+
+import {
+  useRouter,
+} from "next/navigation";
+
+import { supabase } from "@/lib/supabase";
+
+import {
+  Wallet,
+  ShieldCheck,
+  ScanLine,
+  ChevronRight,
+} from "lucide-react";
+
+export default function OnboardingPage() {
+  const router = useRouter();
+
+  const [step, setStep] =
+    useState(0);
+
+  const [loading, setLoading] =
+    useState(true);
+
+  useEffect(() => {
+    checkSession();
+  }, []);
+
+  const checkSession =
+    async () => {
+      try {
+        const {
+          data: { session },
+        } =
+          await supabase.auth.getSession();
+
+        if (session) {
+          router.replace(
+            "/home"
+          );
+          return;
+        }
+
+        const intro =
+          localStorage.getItem(
+            "finora_intro"
+          );
+
+        if (intro === "done") {
+          router.replace(
+            "/login"
+          );
+          return;
+        }
+
+        setLoading(false);
+      } catch {
+        setLoading(false);
+      }
+    };
+
+  const slides = [
+    {
+      icon: (
+        <Wallet
+          size={64}
+          strokeWidth={1.8}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+      ),
+      title:
+        "Kelola Keuangan Lebih Mudah",
+      desc:
+        "Catat pemasukan, pengeluaran, dan pantau saldo dalam satu aplikasi modern.",
+      glow:
+        "from-blue-500 to-cyan-500",
+    },
+    {
+      icon: (
+        <ScanLine
+          size={64}
+          strokeWidth={1.8}
+        />
+      ),
+      title:
+        "Scan Struk Otomatis",
+      desc:
+        "Foto struk belanja dan Finora bantu isi transaksi secara cepat.",
+      glow:
+        "from-violet-500 to-blue-500",
+    },
+    {
+      icon: (
+        <ShieldCheck
+          size={64}
+          strokeWidth={1.8}
+        />
+      ),
+      title:
+        "Aman dan Profesional",
+      desc:
+        "Data tersimpan aman dan siap diakses kapan saja.",
+      glow:
+        "from-emerald-500 to-blue-500",
+    },
+  ];
+
+  const finishIntro =
+    () => {
+      localStorage.setItem(
+        "finora_intro",
+        "done"
+      );
+
+      router.push("/login");
+    };
+
+  const next = () => {
+    if (
+      step <
+      slides.length - 1
+    ) {
+      setStep(
+        (prev) => prev + 1
+      );
+      return;
+    }
+
+    finishIntro();
+  };
+
+  const skip = () => {
+    finishIntro();
+  };
+
+  if (loading) {
+    return (
+      <main className="min-h-screen bg-[#020617] flex items-center justify-center">
+        <div className="w-10 h-10 rounded-full border-2 border-blue-500 border-t-transparent animate-spin" />
       </main>
-    </div>
+    );
+  }
+
+  const current =
+    slides[step];
+
+  return (
+    <main className="min-h-screen bg-[#020617] text-white px-6 py-6 flex flex-col relative overflow-hidden">
+
+      <div className="absolute w-72 h-72 rounded-full bg-blue-600/15 blur-3xl -top-16 -left-16" />
+
+      <div className="absolute w-72 h-72 rounded-full bg-cyan-500/10 blur-3xl bottom-0 right-0" />
+
+      <header className="relative z-10 flex items-center justify-between">
+
+        <div>
+          <p className="text-sm text-slate-400">
+            Welcome to
+          </p>
+
+          <h1 className="text-2xl font-bold">
+            Finora
+          </h1>
+        </div>
+
+        <button
+          onClick={skip}
+          className="h-10 px-4 rounded-full bg-white/5 border border-white/10 text-sm text-slate-300 active:scale-95 transition"
+        >
+          Skip
+        </button>
+
+      </header>
+
+      <section className="flex-1 flex flex-col items-center justify-center text-center relative z-10">
+
+        <div
+          className={`w-44 h-44 rounded-[42px] bg-gradient-to-br ${current.glow} flex items-center justify-center shadow-[0_0_55px_rgba(37,99,235,.35)] mb-10 transition-all duration-500`}
+        >
+          {current.icon}
+        </div>
+
+        <h2 className="text-4xl font-bold leading-tight max-w-sm">
+          {current.title}
+        </h2>
+
+        <p className="text-slate-400 text-sm leading-7 mt-4 max-w-sm">
+          {current.desc}
+        </p>
+
+      </section>
+
+      <footer className="relative z-10 pb-2">
+
+        <div className="flex justify-center gap-2 mb-7">
+
+          {slides.map(
+            (_, i) => (
+              <button
+                key={i}
+                onClick={() =>
+                  setStep(i)
+                }
+                className={
+                  i === step
+                    ? "w-8 h-2 rounded-full bg-blue-500 transition-all"
+                    : "w-2 h-2 rounded-full bg-white/20 transition-all"
+                }
+              />
+            )
+          )}
+
+        </div>
+
+        <button
+          onClick={next}
+          className="w-full h-14 rounded-2xl bg-blue-600 font-semibold flex items-center justify-center gap-2 shadow-[0_10px_30px_rgba(37,99,235,.35)] active:scale-[0.98] transition"
+        >
+          {step === 2
+            ? "Mulai Sekarang"
+            : "Lanjut"}
+
+          <ChevronRight
+            size={18}
+          />
+        </button>
+
+        <button
+          onClick={() =>
+            router.push(
+              "/register"
+            )
+          }
+          className="w-full h-14 rounded-2xl bg-white/5 border border-white/10 mt-3 text-slate-300 active:scale-[0.98] transition"
+        >
+          Buat Akun Baru
+        </button>
+
+      </footer>
+
+    </main>
   );
 }
