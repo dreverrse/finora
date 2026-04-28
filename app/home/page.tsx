@@ -900,27 +900,29 @@ router.push("/insights")
             className="w-full h-14 px-4 rounded-2xl bg-white/5 border border-white/5 outline-none"  
           />  
 
-          <input  
-            placeholder="Jumlah"
-            value={  
-              amount  
-                ? formatRupiah(  
-                    Number(  
-                      amount  
-                    )  
-                  )  
-                : ""  
-            }  
-            onChange={(e) =>  
-              setAmount(  
-                e.target.value.replace(  
-                  /\D/g,  
-                  ""  
-                )  
-              )  
-            }  
-            className="w-full h-14 px-4 rounded-2xl bg-white/5 border border-white/5 outline-none"  
-          />  
+          <input
+  type="tel"
+  inputMode="numeric"
+  pattern="[0-9]*"
+  enterKeyHint="done"
+  placeholder="Jumlah"
+  value={
+    amount
+      ? formatRupiah(
+          Number(amount)
+        )
+      : ""
+  }
+  onChange={(e) =>
+    setAmount(
+      e.target.value.replace(
+        /\D/g,
+        ""
+      )
+    )
+  }
+  className="w-full h-14 px-4 rounded-2xl bg-white/5 border border-white/5 outline-none"
+/>
 
           <select  
             value={type}  

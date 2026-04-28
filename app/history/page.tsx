@@ -405,6 +405,10 @@ export default function HistoryPage() {
               />
 
               <input
+              type="tel"
+inputMode="numeric"
+pattern="[0-9]*"
+enterKeyHint="done"
                 placeholder="Jumlah"
                 value={
                   amount

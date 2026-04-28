@@ -258,7 +258,7 @@ export default function GoalsPage() {
 
             <div className="flex justify-between mb-5">
               <h2 className="text-xl font-semibold">
-                Add Goal
+                Tambah Target
               </h2>
 
               <button
@@ -274,7 +274,7 @@ export default function GoalsPage() {
             <div className="space-y-4">
 
               <input
-                placeholder="Goal Name"
+                placeholder="Contoh: Laptop"
                 value={title}
                 onChange={(e) =>
                   setTitle(
@@ -285,7 +285,11 @@ export default function GoalsPage() {
               />
 
               <input
-                placeholder="Target Amount"
+              type="tel"
+inputMode="numeric"
+pattern="[0-9]*"
+enterKeyHint="done"
+                placeholder="Jumlah Target"
                 value={
                   target
                     ? formatRupiah(
@@ -307,7 +311,11 @@ export default function GoalsPage() {
               />
 
               <input
-                placeholder="Saved Amount"
+              type="tel"
+inputMode="numeric"
+pattern="[0-9]*"
+enterKeyHint="done"
+                placeholder="Uang yang Ditabung"
                 value={
                   saved
                     ? formatRupiah(
@@ -343,7 +351,7 @@ export default function GoalsPage() {
                 onClick={addGoal}
                 className="w-full h-14 rounded-2xl bg-blue-600 font-semibold"
               >
-                Save Goal
+                Simpan Target
               </button>
 
             </div>
