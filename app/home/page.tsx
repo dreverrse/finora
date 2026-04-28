@@ -47,7 +47,7 @@ import {
 
 const categoryList = [
   {
-    name: "Lainya",
+    name: "Lainnya",
     icon: Wallet,
     color: "from-blue-500 to-blue-600",
     type: "expense",
@@ -386,7 +386,7 @@ filtered
 (x: any) =>
 x.category
 ?.toLowerCase() ===
-"shopping"
+"Belanja"
 )
 .reduce(
 (
@@ -406,7 +406,7 @@ filtered
 (x: any) =>
 x.category
 ?.toLowerCase() ===
-"food"
+"Makanan"
 )
 .reduce(
 (
@@ -426,7 +426,7 @@ filtered
 (x: any) =>
 x.category
 ?.toLowerCase() ===
-"transport"
+"Transportasi"
 )
 .reduce(
 (
@@ -447,7 +447,7 @@ filtered
 (x: any) =>
 x.category
 ?.toLowerCase() ===
-"salary"
+"Gaji"
 )
 .reduce(
 (
@@ -467,7 +467,7 @@ filtered
 (x: any) =>
 x.category
 ?.toLowerCase() ===
-"bills"
+"Tagihan"
 )
 .reduce(
 (
