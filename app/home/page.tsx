@@ -118,7 +118,7 @@ const [type, setType] =
 useState("income");
 
 const [category, setCategory] =
-useState("General");
+useState("Lainnya");
 
 const [chartReady, setChartReady] =
   useState(false);
@@ -291,7 +291,7 @@ if (!session) return;
   setTitle("");  
   setAmount("");  
   setType("income");  
-  setCategory("General");  
+  setCategory("Lainnya");  
   setNotes("");  
   setOpen(false);  
 
@@ -380,106 +380,36 @@ b.amount
 0
 );
 
-const shopping =
-filtered
-.filter(
-(x: any) =>
-x.category
-?.toLowerCase() ===
-"Belanja"
+const shopping = filtered
+.filter((x:any)=>
+x.category?.toLowerCase() === "belanja"
 )
-.reduce(
-(
-a: number,
-b: any
-) =>
-a +
-Number(
-b.amount
-),
-0
-);
+.reduce((a:number,b:any)=>a+Number(b.amount),0);
 
-const food =
-filtered
-.filter(
-(x: any) =>
-x.category
-?.toLowerCase() ===
-"Makanan"
+const food = filtered
+.filter((x:any)=>
+x.category?.toLowerCase() === "makanan"
 )
-.reduce(
-(
-a: number,
-b: any
-) =>
-a +
-Number(
-b.amount
-),
-0
-);
+.reduce((a:number,b:any)=>a+Number(b.amount),0);
 
-const transport =
-filtered
-.filter(
-(x: any) =>
-x.category
-?.toLowerCase() ===
-"Transportasi"
+const transport = filtered
+.filter((x:any)=>
+x.category?.toLowerCase() === "transportasi"
 )
-.reduce(
-(
-a: number,
-b: any
-) =>
-a +
-Number(
-b.amount
-),
-0
-);
+.reduce((a:number,b:any)=>a+Number(b.amount),0);
 
-const salary =
-
-filtered
-.filter(
-(x: any) =>
-x.category
-?.toLowerCase() ===
-"Gaji"
+const salary = filtered
+.filter((x:any)=>
+x.category?.toLowerCase() === "gaji"
 )
-.reduce(
-(
-a: number,
-b: any
-) =>
-a +
-Number(
-b.amount
-),
-0
-);
+.reduce((a:number,b:any)=>a+Number(b.amount),0);
 
-const bills =
-filtered
-.filter(
-(x: any) =>
-x.category
-?.toLowerCase() ===
-"Tagihan"
+const bills = filtered
+.filter((x:any)=>
+x.category?.toLowerCase() === "tagihan"
 )
-.reduce(
-(
-a: number,
-b: any
-) =>
-a +
-Number(
-b.amount
-),
-0
-);
+.reduce((a:number,b:any)=>a+Number(b.amount),0);
+
 
 const chartData =
 filtered.map(
