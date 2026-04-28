@@ -10,11 +10,13 @@ import {
 } from "next/navigation";
 
 import { supabase } from "@/lib/supabase";
+import Lottie from "lottie-react";
+
+import moneyAnimation from "@/public/lottie/money.json";
+import passwordAnimation from "@/public/lottie/password.json";
+import scanAnimation from "@/public/lottie/scan.json";
 
 import {
-  Wallet,
-  ShieldCheck,
-  ScanLine,
   ChevronRight,
 } from "lucide-react";
 
@@ -66,12 +68,8 @@ export default function OnboardingPage() {
 
   const slides = [
     {
-      icon: (
-        <Wallet
-          size={64}
-          strokeWidth={1.8}
-        />
-      ),
+      animation:
+        moneyAnimation,
       title:
         "Kelola Keuangan Lebih Mudah",
       desc:
@@ -80,12 +78,8 @@ export default function OnboardingPage() {
         "from-blue-500 to-cyan-500",
     },
     {
-      icon: (
-        <ScanLine
-          size={64}
-          strokeWidth={1.8}
-        />
-      ),
+      animation:
+        scanAnimation,
       title:
         "Scan Struk Otomatis",
       desc:
@@ -94,12 +88,8 @@ export default function OnboardingPage() {
         "from-violet-500 to-blue-500",
     },
     {
-      icon: (
-        <ShieldCheck
-          size={64}
-          strokeWidth={1.8}
-        />
-      ),
+      animation:
+        passwordAnimation,
       title:
         "Aman dan Profesional",
       desc:
@@ -150,11 +140,11 @@ export default function OnboardingPage() {
 
   return (
     <main className="min-h-screen bg-[#020617] text-white px-6 py-6 flex flex-col relative overflow-hidden">
-
-      <div className="absolute w-72 h-72 rounded-full bg-blue-600/15 blur-3xl -top-16 -left-16" />
+    
+    <div className="absolute w-72 h-72 rounded-full bg-blue-600/15 blur-3xl -top-16 -left-16" />
 
       <div className="absolute w-72 h-72 rounded-full bg-cyan-500/10 blur-3xl bottom-0 right-0" />
-
+    
       <header className="relative z-10 flex items-center justify-between">
 
         <div>
@@ -169,7 +159,7 @@ export default function OnboardingPage() {
 
         <button
           onClick={skip}
-          className="h-10 px-4 rounded-full bg-white/5 border border-white/10 text-sm text-slate-300 active:scale-95 transition"
+          className="h-10 px-4 rounded-full bg-white/5 border border-white/10 text-sm text-slate-300"
         >
           Skip
         </button>
@@ -179,9 +169,15 @@ export default function OnboardingPage() {
       <section className="flex-1 flex flex-col items-center justify-center text-center relative z-10">
 
         <div
-          className={`w-44 h-44 rounded-[42px] bg-gradient-to-br ${current.glow} flex items-center justify-center shadow-[0_0_55px_rgba(37,99,235,.35)] mb-10 transition-all duration-500`}
+          className={`w-52 h-52 rounded-[42px] bg-gradient-to-br ${current.glow} flex items-center justify-center shadow-[0_0_55px_rgba(37,99,235,.35)] mb-10`}
         >
-          {current.icon}
+          <Lottie
+            animationData={
+              current.animation
+            }
+            loop
+            className="w-40 h-40"
+          />
         </div>
 
         <h2 className="text-4xl font-bold leading-tight max-w-sm">
@@ -207,8 +203,8 @@ export default function OnboardingPage() {
                 }
                 className={
                   i === step
-                    ? "w-8 h-2 rounded-full bg-blue-500 transition-all"
-                    : "w-2 h-2 rounded-full bg-white/20 transition-all"
+                    ? "w-8 h-2 rounded-full bg-blue-500"
+                    : "w-2 h-2 rounded-full bg-white/20"
                 }
               />
             )
@@ -218,7 +214,7 @@ export default function OnboardingPage() {
 
         <button
           onClick={next}
-          className="w-full h-14 rounded-2xl bg-blue-600 font-semibold flex items-center justify-center gap-2 shadow-[0_10px_30px_rgba(37,99,235,.35)] active:scale-[0.98] transition"
+          className="w-full h-14 rounded-2xl bg-blue-600 font-semibold flex items-center justify-center gap-2"
         >
           {step === 2
             ? "Mulai Sekarang"
@@ -235,7 +231,7 @@ export default function OnboardingPage() {
               "/register"
             )
           }
-          className="w-full h-14 rounded-2xl bg-white/5 border border-white/10 mt-3 text-slate-300 active:scale-[0.98] transition"
+          className="w-full h-14 rounded-2xl bg-white/5 border border-white/10 mt-3 text-slate-300"
         >
           Buat Akun Baru
         </button>

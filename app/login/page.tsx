@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import {
-  Wallet,
   Mail,
   Lock,
   Eye,
@@ -36,6 +35,18 @@ export default function LoginPage() {
     setLoading(true);
     setError("");
 
+    if (!email.trim()) {
+      setLoading(false);
+      setError("Email wajib diisi");
+      return;
+    }
+
+    if (!password.trim()) {
+      setLoading(false);
+      setError("Password wajib diisi");
+      return;
+    }
+
     const { error } =
       await supabase.auth.signInWithPassword({
         email,
@@ -45,7 +56,32 @@ export default function LoginPage() {
     setLoading(false);
 
     if (error) {
-      setError(error.message);
+      if (
+        error.message
+          .toLowerCase()
+          .includes(
+            "invalid login credentials"
+          )
+      ) {
+        setError(
+          "Akun belum terdaftar atau password salah"
+        );
+      } else if (
+        error.message
+          .toLowerCase()
+          .includes(
+            "email not confirmed"
+          )
+      ) {
+        setError(
+          "Email belum diverifikasi"
+        );
+      } else {
+        setError(
+          "Gagal masuk ke akun"
+        );
+      }
+
       return;
     }
 
@@ -63,12 +99,14 @@ export default function LoginPage() {
         <div className="text-center mb-8">
 
           <div className="w-24 h-24 rounded-[32px] bg-gradient-to-br from-blue-500 to-cyan-400 mx-auto flex items-center justify-center shadow-[0_0_50px_rgba(37,99,235,.35)] mb-5">
+
             <Image
-  src="https://res.cloudinary.com/doatp6me1/image/upload/e_background_removal/f_png/v1777313988/file_00000000ef9472088f83494afcca28c2_ye6rbz.png"
-  alt="Finora"
-  width={120}
-  height={120}
-/>
+              src="https://res.cloudinary.com/doatp6me1/image/upload/e_background_removal/f_png/v1777313988/file_00000000ef9472088f83494afcca28c2_ye6rbz.png"
+              alt="Finora"
+              width={120}
+              height={120}
+            />
+
           </div>
 
         </div>
@@ -96,9 +134,7 @@ export default function LoginPage() {
               value={password}
               onChange={setPassword}
               show={showPass}
-              setShow={
-                setShowPass
-              }
+              setShow={setShowPass}
             />
 
           </div>
