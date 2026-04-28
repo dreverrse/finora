@@ -409,7 +409,7 @@ export default function ProfilePage() {
           className="w-full h-14 mt-6 rounded-2xl bg-red-500/15 border border-red-500/20 text-red-400 flex items-center justify-center gap-2 font-medium"
         >
           <LogOut size={18} />
-          Logout
+          Keluar
         </button>
 
       </div>
