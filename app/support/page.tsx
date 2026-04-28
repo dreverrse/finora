@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import BottomNav from "@/components/bottom-nav";
 import {
   RiArrowLeftLine,
@@ -30,7 +31,6 @@ export default function SupportPage() {
           </button>
 
           <div>
-
             <h1 className="text-2xl font-bold">
               Tentang
             </h1>
@@ -43,11 +43,11 @@ export default function SupportPage() {
           <div className="flex items-center gap-4">
 
             <div className="relative w-16 h-16 rounded-2xl overflow-hidden ring-2 ring-white/20 shadow-xl">
-  <img
-    src="https://github.com/dreverrse.png"
-    className="w-full h-full object-cover"
-  />
-</div>
+              <img
+                src="https://github.com/dreverrse.png"
+                className="w-full h-full object-cover"
+              />
+            </div>
 
             <div className="flex-1 min-w-0">
               <h1 className="text-xl font-semibold truncate">
@@ -66,39 +66,49 @@ export default function SupportPage() {
         <section className="space-y-3 mb-5">
 
           <ContactCard
-  icon={<RiInstagramLine size={20} />}
-  title="Instagram"
-  value="@dreverrse"
-  href="https://instagram.com/dreverrse"
-  color="from-pink-500 via-purple-500 to-orange-400"
-/>
+            icon={<RiInstagramLine size={20} />}
+            title="Instagram"
+            value="@dreverrse"
+            href="https://instagram.com/dreverrse"
+            color="from-pink-500 via-purple-500 to-orange-400"
+          />
 
-<ContactCard
-  icon={<RiGithubLine size={20} />}
-  title="GitHub"
-  value="dreverrse"
-  href="https://github.com/dreverrse"
-  color="from-slate-700 to-slate-900"
-/>
+          <ContactCard
+            icon={<RiGithubLine size={20} />}
+            title="GitHub"
+            value="dreverrse"
+            href="https://github.com/dreverrse"
+            color="from-slate-700 to-slate-900"
+          />
 
-<ContactCard
-  icon={<RiWhatsappLine size={20} />}
-  title="WhatsApp"
-  value="+62 851-5859-9235"
-  href="https://wa.me/6285158599235"
-  color="from-green-500 to-emerald-600"
-/>
+          <ContactCard
+            icon={<RiWhatsappLine size={20} />}
+            title="WhatsApp"
+            value="+62 851-5859-9235"
+            href="https://wa.me/6285158599235"
+            color="from-green-500 to-emerald-600"
+          />
 
-<ContactCard
-  icon={<RiMailLine size={20} />}
-  title="Email"
-  value="work.andrefirmansah@gmail.com"
-  href="mailto:work.andrefirmansah@gmail.com"
-  color="from-blue-500 to-cyan-500"
-/>
+          <ContactCard
+            icon={<RiMailLine size={20} />}
+            title="Email"
+            value="work.andrefirmansah@gmail.com"
+            href="mailto:work.andrefirmansah@gmail.com"
+            color="from-blue-500 to-cyan-500"
+          />
 
         </section>
 
+      </div>
+
+      <div className="max-w-md mx-auto px-5 pb-5 flex justify-center">
+        <Image
+          src="https://res.cloudinary.com/doatp6me1/image/upload/q_auto/f_auto/v1777313988/file_00000000ab587208966d6252f0f51646_gdjcwl.png"
+          alt="Finora"
+          width={180}
+          height={80}
+          className="object-contain"
+        />
       </div>
 
       <BottomNav />
